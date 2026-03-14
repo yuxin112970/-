@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>个人规划管理</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>个人规划管理</h1>
+            <p>Google Calendar + Notion 双向同步 &amp; 智能计划生成</p>
+        </header>
+
+        <!-- 状态栏 -->
+        <div class="status-bar">
+            <div class="status-item">
+                <span id="google-dot" class="status-dot {{ 'connected' if status.google_authenticated else 'disconnected' }}"></span>
+                <div class="status-info">
+                    <h3>Google Calendar</h3>
+                    <span id="google-status">{{ '已连接' if status.google_authenticated else '未连接' }}</span>
+                </div>
+            </div>
+            <div class="status-item">
+                <span id="notion-dot" class="status-dot {{ 'connected' if status.notion_authenticated else 'disconnected' }}"></span>
+                <div class="status-info">
+                    <h3>Notion</h3>
+                    <span id="notion-status">{{ '已连接' if status.notion_authenticated else '未连接' }}</span>
+                </div>
+            </div>
+            <div class="status-item">
+                <div class="status-info">
+                    <h3>上次同步</h3>
+                    <span>{{ status.last_sync_time or '尚未同步' }}</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 操作卡片 -->
+        <div class="cards">
+            <div class="card">
+                <h2>连接服务</h2>
+                <p>连接你的 Google Calendar 和 Notion 账户，开始使用同步功能。</p>
+                <button class="btn btn-primary" onclick="doAuth()">连接服务</button>
+            </div>
+
+            <div class="card">
+                <h2>双向同步</h2>
+                <p>将 Google Calendar 事件同步到 Notion，同时将 Notion 中的任务同步到日历。</p>
+                <button class="btn btn-success" onclick="doSync()">立即同步</button>
+                <div class="btn-group" style="margin-top: 8px;">
+                    <button class="btn btn-blue" onclick="syncGoogleToNotion()">Google -> Notion</button>
+                    <button class="btn btn-blue" onclick="syncNotionToGoogle()">Notion -> Google</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>生成计划</h2>
+                <p>根据日历事件自动生成每日或每周计划，保存到 Notion 中。</p>
+                <div class="btn-group">
+                    <button class="btn btn-orange" onclick="generateDaily()">每日计划</button>
+                    <button class="btn btn-orange" onclick="generateWeekly()">每周计划</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 今日事件 -->
+        <div class="events-section">
+            <h2>今日安排</h2>
+            <div id="today-events">
+                <div class="no-events">加载中...</div>
+            </div>
+        </div>
+
+        <!-- 日志 -->
+        <div class="log-section" style="margin-top: 16px;">
+            <h2>操作日志</h2>
+            <div id="log-output"></div>
+        </div>
+    </div>
+
+    <script src="/static/js/app.js"></script>
+</body>
+</html>
