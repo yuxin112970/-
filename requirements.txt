@@ -1,0 +1,7 @@
+flask==3.1.0
+google-api-python-client==2.166.0
+google-auth-httplib2==0.2.0
+google-auth-oauthlib==1.2.1
+notion-client==2.3.0
+python-dotenv==1.1.0
+apscheduler==3.11.0
