@@ -31,11 +31,20 @@ cp .env.example .env
 
 ### 3. 启动应用
 
+**命令行模式（推荐）：**
 ```bash
-python run.py
+python cli.py              # 交互模式
+python cli.py sync         # 双向同步
+python cli.py today        # 查看今日安排
+python cli.py plan daily   # 生成每日计划
+python cli.py plan weekly  # 生成每周计划
 ```
 
-访问 `http://localhost:5000` 使用 Web 界面。
+**Web 界面模式（需本地运行）：**
+```bash
+python run.py
+# 访问 http://localhost:5000
+```
 
 ## 项目结构
 
@@ -48,7 +57,8 @@ python run.py
 │   ├── templates/          # HTML 模板
 │   └── static/             # CSS/JS 静态资源
 ├── config.py               # 配置管理
-├── run.py                  # 启动入口
+├── cli.py                  # 命令行入口
+├── run.py                  # Web 启动入口
 ├── requirements.txt        # Python 依赖
 └── .env.example            # 环境变量示例
 ```
